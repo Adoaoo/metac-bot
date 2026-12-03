@@ -727,8 +727,8 @@ if __name__ == "__main__":
             "summarizer": "deepseek/deepseek-flash",
             "researcher": "deepseek/deepseek-chat",
             "parser": "deepseek/deepseek-chat",
-        },
-
+          },
+    )
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
     # whenever those rotate seasons.
