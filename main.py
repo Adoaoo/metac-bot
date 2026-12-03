@@ -707,18 +707,18 @@ if __name__ == "__main__":
     publish_to_metaculus = True
     print_startup_banner(run_mode, will_publish=publish_to_metaculus)
 
-    # Configure the bot. The `llms=` block below is commented out to use
-    # whichever default models forecasting-tools picks based on your env vars;
-    # uncomment and edit to pin specific models.
+    # Configure the bot. The `llms=` block below pins the DeepSeek models used
+    # by this fork. predictions_per_research_report=2 keeps the per-question
+    # cost roughly 60% lower than the template default of 5.
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=2,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
-       llms={
+        llms={
             "default": GeneralLlm(
                 model="deepseek/deepseek-reasoner",
                 timeout=120,
@@ -727,7 +727,7 @@ if __name__ == "__main__":
             "summarizer": "deepseek/deepseek-flash",
             "researcher": "deepseek/deepseek-chat",
             "parser": "deepseek/deepseek-chat",
-          },
+        },
     )
     # Per-mode tournament URL shown in the summary banner footer. These
     # piggyback on the forecasting_tools SDK constants and need updating
