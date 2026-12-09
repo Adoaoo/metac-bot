@@ -725,7 +725,7 @@ if __name__ == "__main__":
                 allowed_tries=2,
             ),
             "summarizer": "deepseek/deepseek-flash",
-            "researcher": "deepseek/deepseek-chat",
+            "researcher": "asknews/news-summaries",
             "parser": "deepseek/deepseek-chat",
         },
     )
